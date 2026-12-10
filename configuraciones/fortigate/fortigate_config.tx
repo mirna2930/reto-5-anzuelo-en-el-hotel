@@ -1,0 +1,72 @@
+# Configuración básica de FortiGate VM (Homelab Istmo SOC)
+
+# 1. Configuración de Interfaces
+config system interface
+    edit "port1"
+        set mode dhcp
+        set allowaccess ping https ssh
+        set role wan
+    next
+    edit "port2"
+        set ip 10.10.10.1 255.255.255.0
+        set allowaccess ping https ssh
+        set role lan
+    next
+
+# 2. Configuración de Syslog hacia Wazuh
+config log syslogd setting
+    set status enable
+    set server "10.10.10.20"
+    set port 514
+    set format default
+end
+
+# 3. Políticas de Firewall
+config firewall policy
+    # Política 1: Salida a Internet
+    edit 1
+        set name "LAN-to-WAN"
+        set srcintf "port2"
+        set dstintf "port1"
+        set srcaddr "all"
+        set dstaddr "all"
+        set action accept
+        set schedule "always"
+        set service "ALL"
+        set nat enable
+    next
+    # Política 2: Publicar Cowrie (VIP)
+    edit 2
+        set name "WAN-to-Cowrie"
+        set srcintf "port1"
+        set dstintf "port2"
+        set srcaddr "all"
+        set dstaddr "Cowrie_VIP"
+        set action accept
+        set schedule "always"
+        set service "SSH" "TELNET"
+    next
+    # Política 3: Bloqueo por Respuesta Activa
+    edit 3
+        set name "Block-Malicious-IPs"
+        set srcintf "port1"
+        set dstintf "port2"
+        set srcaddr "Blocked_IPs"
+        set dstaddr "all"
+        set action deny
+        set schedule "always"
+        set service "ALL"
+    next
+end
+
+# 4. Virtual IP (VIP) para el Honeypot
+config firewall vip
+    edit "Cowrie_VIP"
+        set extip "192.168.40.140" # IP publica de FortiGate
+        set mappedip "10.10.10.20"
+        set extintf "port1"
+        set portforward enable
+        set extport 2222
+        set mappedport 2222
+    next
+end
