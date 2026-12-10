@@ -1,0 +1,32 @@
+<!-- Reglas locales para Wazuh - Reto 5: Hotel Casa Bahía -->
+<group name="cowrie,local,">
+  
+  <!-- 1. Detección de inicio de sesión exitoso en Cowrie -->
+  <rule id="100101" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="eventid">cowrie.login.success</field>
+    <description>Cowrie: Inicio de sesión exitoso en el honeypot</description>
+    <mitre>
+      <id>T1078</id> <!-- Valid Accounts -->
+    </mitre>
+  </rule>
+
+  <!-- 2. Detección de descarga de archivos (Ej. EICAR) -->
+  <rule id="100102" level="12">
+    <decoded_as>json</decoded_as>
+    <field name="eventid">cowrie.session.file_download</field>
+    <description>Cowrie: Atacante ha descargado un archivo</description>
+    <mitre>
+      <id>T1105</id> <!-- Ingress Tool Transfer -->
+    </mitre>
+  </rule>
+
+  <!-- 3. Detección de ejecución de comandos sospechosos -->
+  <rule id="100103" level="8">
+    <decoded_as>json</decoded_as>
+    <field name="eventid">cowrie.command.input</field>
+    <regex>wget|curl|chmod|\.\/</regex>
+    <description>Cowrie: Comando sospechoso ejecutado en el honeypot</description>
+  </rule>
+
+</group>
