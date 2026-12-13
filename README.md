@@ -41,7 +41,7 @@ Se implementó un script (configuraciones/wazuh/bloqueo-ip.sh) que se dispara au
 
 6.2. Captura del Log JSON de Cowrie
 Al ingresar desde Windows (10.10.10.10) al señuelo en el puerto 2222, Cowrie registró la sesión:
-![Log JSON de Cowrie](https://github.com/user-attachments/assets/1e1d268-fa8c-49f6-b542-293c7442dde2)
+<img src="https://github.com/user-attachments/assets/1e1d268-fa8c-49f6-b542-293c7442dde2" alt="Log JSON de Cowrie">
 
 6.3. Alerta Generada por Wazuh (Regla 100100)
 Wazuh procesó el log anterior en tiempo real y disparó las alertas:
@@ -56,4 +56,5 @@ Perfil del Atacante y CTI
 
 8. Autores
 Mirna Saenz
+
 Luis Sanchez
